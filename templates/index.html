@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Princess Avrora</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Font Awesome для красивых иконок (бесплатно) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Аватар / главное фото -->
+        <div class="avatar">
+            <img src="/static/images/avatar.jpg" alt="Princess Avrora">
+        </div>
+
+        <h1>✨ Princess Avrora ✨</h1>
+        <p class="subtitle">твой проводник в мир красоты и вдохновения</p>
+
+        <!-- Ссылки на соцсети -->
+        <div class="links" id="links-container">
+            <!-- Ссылки будут подгружаться из базы данных автоматически -->
+            <a href="https://instagram.com/princessavrora" class="link-btn instagram" target="_blank">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://t.me/princessavrora" class="link-btn telegram" target="_blank">
+                <i class="fab fa-telegram"></i> Telegram-канал            </a>
+            <a href="https://t.me/avrora_support" class="link-btn telegram-personal" target="_blank">
+                <i class="fab fa-telegram-plane"></i> Написать лично
+            </a>
+        </div>
+
+        <!-- Слайд-шоу галерея -->
+        <div class="gallery-section">
+            <h2><i class="fas fa-camera"></i> Мои мгновения</h2>
+            <div class="slideshow-container" id="slideshow">
+                <!-- Слайды будут загружаться из админки -->
+                <div class="slide fade">
+                    <img src="/static/images/gallery/1.jpg">
+                </div>
+                <div class="slide fade">
+                    <img src="/static/images/gallery/2.jpg">
+                </div>
+                <div class="slide fade">
+                    <img src="/static/images/gallery/3.jpg">
+                </div>
+                <!-- Кнопки навигации -->
+                <a class="prev" onclick="changeSlide(-1)">❮</a>
+                <a class="next" onclick="changeSlide(1)">❯</a>            </div>
+        </div>
+
+        <footer>
+            <p>💖 С любовью, Avrora | 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Простое слайд-шоу
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let slides = document.getElementsByClassName("slide");
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}
+            if (slides.length > 0) {
+                slides[slideIndex-1].style.display = "block";
+                setTimeout(showSlides, 4000); // Меняем фото каждые 4 секунды
+            }
+        }
+
+        function changeSlide(n) {
+            let slides = document.getElementsByClassName("slide");
+            slideIndex += n;
+            if (slideIndex > slides.length) {slideIndex = 1}
+            if (slideIndex < 1) {slideIndex = slides.length}
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            if (slides.length > 0) {
+                slides[slideIndex-1].style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
